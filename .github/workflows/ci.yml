@@ -29,6 +29,9 @@ jobs:
       - name: 1b. i18n Translation Parity Check
         run: npm run check:i18n
 
+      - name: 1c. Legal Compliance & Privacy Audit (VN Law 91/2025)
+        run: npm run check:compliance
+
       - name: 2. TypeScript Strict Check
         run: npm run typecheck
 
