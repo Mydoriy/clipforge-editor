@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Procedural Video Styles - 100% Pure Code Engine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700;900&family=Special+Elite&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0f1117;
+      --card-bg: rgba(255, 255, 255, 0.05);
+      --border-color: rgba(255, 255, 255, 0.1);
+      --accent: #ff4757;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: #fff;
+      font-family: 'Inter', -apple-system, sans-serif;
+      padding: 30px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 35px;
+      max-width: 800px;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, #ff6b81, #ff4757, #ffa502);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    p.subtitle {
+      color: #a4b0be;
+      font-size: 14px;
+    }
+
+    .badge-bar {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 12px;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #2ed573;
+    }
+
+    /* GRID SHOWCASE (9:16 SIMULATOR) */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 25px;
+      max-width: 1280px;
+      width: 100%;
+    }
+
+    /* ANIMATIONS & SPRING PHYSICS */
+    @keyframes springPop {
+      0% { transform: scale(0.7) translateY(40px); opacity: 0; }
+      60% { transform: scale(1.05) translateY(-6px); opacity: 1; }
+      80% { transform: scale(0.98) translateY(2px); }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(1.5deg); }
+    }
+
+    @keyframes stampSlam {
+      0% { transform: scale(3) rotate(-25deg); opacity: 0; }
+      60% { transform: scale(0.9) rotate(-10deg); opacity: 1; }
+      80% { transform: scale(1.05) rotate(-13deg); }
+      100% { transform: scale(1) rotate(-12deg); opacity: 1; }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: 0.7; }
+      50% { transform: scale(1.15); opacity: 0.95; }
+    }
+
+    .phone-frame {
+      background: #000;
+      border-radius: 28px;
+      border: 3px solid #2f3542;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5), 0 25px 50px rgba(0,0,0,0.6);
+      aspect-ratio: 9 / 16;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+    }
+
+    .phone-frame:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.6), 0 35px 70px rgba(0,0,0,0.7);
+    }
+
+    .phone-header {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #747d8c;
+      z-index: 10;
+    }
+
+    /* STYLE 1: CẮT DÁN (TORN PAPER & KRAFT TEXTURE) */
+    .kraft-paper-bg {
+      position: absolute;
+      inset: 0;
+      background-color: #e5d3b3;
+      filter: url(#paper-noise);
+      z-index: 1;
+    }
+
+    .torn-cutout {
+      position: relative;
+      z-index: 2;
+      background: #ffffff;
+      padding: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15), 0 15px 30px rgba(0,0,0,0.3);
+      filter: drop-shadow(0 10px 15px rgba(0,0,0,0.3));
+      clip-path: polygon(
+        0% 2%, 5% 0%, 15% 3%, 30% 0%, 50% 2%, 70% 0%, 85% 3%, 100% 1%,
+        98% 30%, 100% 50%, 97% 75%, 100% 100%,
+        85% 98%, 65% 100%, 45% 97%, 20% 100%, 0% 98%,
+        2% 70%, 0% 45%, 3% 20%
+      );
+      margin: auto 0;
+      text-align: center;
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    .torn-avatar {
+      width: 100%;
+      height: 180px;
+      background: #2f3542;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: grayscale(100%) contrast(140%);
+      color: #a4b0be;
+      font-size: 13px;
+      font-weight: bold;
+      border: 3px solid #fff;
+    }
+
+    .vintage-stamp {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 32px;
+      color: #2f3542;
+      letter-spacing: 2px;
+      margin-top: 10px;
+      border: 2px dashed #2f3542;
+      padding: 2px 10px;
+      display: inline-block;
+      transform: rotate(-3deg);
+    }
+
+    /* STYLE 2: KÍNH MỜ (FROSTED GLASSMORPHISM) */
+    .glass-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #1e3799, #0c2461);
+      z-index: 1;
+    }
+
+    .glass-orb {
+      position: absolute;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff4757, #ffa502);
+      filter: blur(40px);
+      top: 25%;
+      left: 15%;
+      z-index: 1;
+      animation: pulseGlow 5s ease-in-out infinite;
+    }
+
+    .glass-card {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 15px 35px rgba(0, 0, 0, 0.4);
+      margin: auto 0;
+      animation: springPop 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .glass-badge {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 3px 8px;
+      border-radius: 10px;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    .glass-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .glass-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 8px 12px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .glass-num {
+      background: #fff;
+      color: #000;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    /* STYLE 3: GIẤY CHIA ĐÔI & CHECKLIST (SPLIT SCREEN NOTEPAD) */
+    .split-notepad {
+      position: relative;
+      z-index: 2;
+      background: #fffef0;
+      color: #2d3436;
+      border-radius: 8px;
+      padding: 18px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      font-family: 'Special Elite', cursive;
+      margin-top: 15px;
+      transform: rotate(1deg);
+      border-top: 12px solid #fdcb6e;
+    }
+
+    .checklist-title {
+      font-size: 15px;
+      font-weight: bold;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .checklist-item {
+      font-size: 13px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stamp-done {
+      color: #d63031;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 26px;
+      border: 3px solid #d63031;
+      border-radius: 6px;
+      padding: 2px 12px;
+      display: inline-block;
+      margin-top: 8px;
+      letter-spacing: 2px;
+      animation: stampSlam 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    /* STYLE 4: CHỮ SAU NGƯỜI (TEXT BEHIND SUBJECT) */
+    .tbs-container {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #1e272e;
+      overflow: hidden;
+    }
+
+    .tbs-background-text {
+      position: absolute;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 68px;
+      line-height: 0.9;
+      color: rgba(255, 255, 255, 0.18);
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .tbs-subject-silhouette {
+      position: absolute;
+      bottom: 0;
+      width: 170px;
+      height: 240px;
+      background: linear-gradient(180deg, #ff7675, #d63031);
+      clip-path: ellipse(50% 60% at 50% 70%);
+      z-index: 2;
+      box-shadow: 0 -10px 20px rgba(0,0,0,0.5);
+    }
+
+    .tbs-foreground-subtitle {
+      position: absolute;
+      bottom: 40px;
+      z-index: 3;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(8px);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffeaa7;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* SVG Filter definition (invisible) */
+    svg.defs {
+      position: absolute;
+      width: 0;
+      height: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ĐỊNH NGHĨA BỘ LỌC PROCEDURAL KHÔNG TỐN BYTE NÀO -->
+  <svg class="defs">
+    <filter id="paper-noise" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="5" result="noise" />
+      <feDiffuseLighting in="noise" lighting-color="#eedfc6" surfaceScale="2" result="light">
+        <feDistantLight azimuth="55" elevation="60" />
+      </feDiffuseLighting>
+      <feBlend mode="multiply" in="SourceGraphic" in2="light" />
+    </filter>
+  </svg>
+
+  <header>
+    <h1>HỆ THỐNG ĐỒ HỌA THỦ TỤC 100% THUẦN CODE (PROCEDURAL)</h1>
+    <p class="subtitle">Giải quyết triệt để vấn đề Asset đồ họa: 0 KB tệp rác, không cần Photoshop, tự sinh bằng SVG Filters & CSS</p>
+    <div class="badge-bar">
+      <span class="badge">✓ 0 KB Asset File</span>
+      <span class="badge">✓ Chuẩn 4K Vector</span>
+      <span class="badge">✓ Tự động hóa Remotion</span>
+      <span class="badge">✓ Tiết kiệm 100% chi phí</span>
+    </div>
+  </header>
+
+  <div class="grid">
+    <!-- KIỂU 1: CẮT DÁN & GIẤY KRAFT -->
+    <div class="phone-frame">
+      <div class="kraft-paper-bg"></div>
+      <div class="phone-header">01 • Phong cách Cắt Dán</div>
+      <div class="torn-cutout">
+        <div class="torn-avatar">
+          [ẢNH CHỦ THỂ B&W ĐÃ TÁCH NỀN]
+        </div>
+        <div class="vintage-stamp">MINH ĐĂNG</div>
+      </div>
+      <div style="z-index: 2; font-size: 11px; color: #57606f; text-align: center; font-weight: bold;">
+        Viền xé SVG + Bề mặt giấy Kraft Fractal Noise
+      </div>
+    </div>
+
+    <!-- KIỂU 2: KÍNH MỜ (GLASSMORPHISM) -->
+    <div class="phone-frame">
+      <div class="glass-bg"></div>
+      <div class="glass-orb"></div>
+      <div class="phone-header" style="color: #dfe4ea;">02 • Kính Mờ (Glassmorphism)</div>
+      <div class="glass-card">
+        <span class="glass-badge">Bắt đầu từ đây</span>
+        <div class="glass-title">Mọi thứ mình làm</div>
+        <div class="glass-item">
+          <span class="glass-num">01</span>
+          <span>Học tập & Nghiên cứu</span>
+        </div>
+        <div class="glass-item">
+          <span class="glass-num">02</span>
+          <span>Lập trình Tự động hóa</span>
+        </div>
+        <div class="glass-item">
+          <span class="glass-num">03</span>
+          <span>Xây dựng Sản phẩm AI</span>
+        </div>
+      </div>
+      <div style="z-index: 2; font-size: 11px; color: #a4b0be; text-align: center;">
+        CSS Backdrop Filter Blur (16px) + Gradient 3D
+      </div>
+    </div>
+
+    <!-- KIỂU 3: GIẤY CHIA ĐÔI & CHECKLIST -->
+    <div class="phone-frame" style="background: #1e272e;">
+      <div class="phone-header">03 • Giấy Chia Đôi & Checklist</div>
+      <div class="split-notepad">
+        <div class="checklist-title">
+          <span>✎</span> Claude đang edit clip...
+        </div>
+        <div class="checklist-item">✓ Tìm khuôn mặt</div>
+        <div class="checklist-item">✓ Tách nền AI (Rotoscope)</div>
+        <div class="checklist-item">✓ Đặt chữ sau lưng</div>
+        <div class="checklist-item">✓ Chỉnh màu điện ảnh</div>
+        <div style="text-align: right;">
+          <div class="stamp-done">XONG</div>
+        </div>
+      </div>
+      <div style="height: 120px; background: #2f3542; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #ced6e0;">
+        [NỬA DƯỚI: VIDEO NGƯỜI NÓI]
+      </div>
+    </div>
+
+    <!-- KIỂU 4: CHỮ SAU LƯNG (TEXT BEHIND SUBJECT) -->
+    <div class="phone-frame">
+      <div class="phone-header" style="z-index: 10;">04 • Chữ Nằm Sau Người</div>
+      <div class="tbs-container">
+        <div class="tbs-background-text">
+          DISCOVER<br>THE POWER<br>OF CODE
+        </div>
+        <div class="tbs-subject-silhouette"></div>
+        <div class="tbs-foreground-subtitle">
+          "Nếu phải chọn một món đồ đại diện..."
+        </div>
+      </div>
+      <div style="z-index: 10; font-size: 11px; color: #a4b0be; text-align: center; margin-top: auto;">
+        Layering: [Nền] ➔ [Chữ Lớn] ➔ [Chủ thể] ➔ [Sub]
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

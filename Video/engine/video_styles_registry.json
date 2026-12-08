@@ -1,0 +1,83 @@
+{
+  "version": "1.0.0",
+  "name": "Elite Video Distilled Registry",
+  "description": "Kho quy nạp tinh hoa 8 Skill video chuẩn Remotion/Canvas không gây xung đột Agent",
+  "modules": {
+    "xilo_concepts": {
+      "name": "1 Ý tưởng -> 3 Hướng thị giác",
+      "templates": [
+        { "id": "A", "name": "Tương phản Tối Giản (Minimal Dramatic)", "tone": "Trầm tĩnh, chiều sâu, ánh sáng tập trung", "recommended_fps": 30 },
+        { "id": "B", "name": "Động lực học Đồ họa (Kinetic Motion)", "tone": "Nhanh, dứt khoát, typography bùng nổ", "recommended_fps": 60 },
+        { "id": "C", "name": "Kể chuyện Điện ảnh (Cinematic Narrative)", "tone": "Màu ấm, góc máy điện ảnh, rotoscope tách lớp", "recommended_fps": 30 }
+      ]
+    },
+    "lemo_art_styles": {
+      "name": "43 Phong cách Nghệ thuật Tuyển chọn",
+      "count": 43,
+      "categories": [
+        "Impasto Oil Painting (Sơn dầu đắp dày)",
+        "Whiteboard Explainer (Bảng trắng minh họa)",
+        "16-bit Pixel RPG (Game cổ điển 16-bit)",
+        "Woodcut Print (Tranh khắc gỗ)",
+        "Low-poly Isometric Island (Đảo 3D đẳng cự)",
+        "Swiss Dynamic Typography (Đồ họa chữ Thụy Sĩ)",
+        "Bauhaus Geometric (Hình học tối giản)",
+        "Synthwave 80s Cyber (Thập niên 80s neon)",
+        "Paper Cutout Collage (Cắt dán thủ công)",
+        "Frosted Glassmorphism (Kính mờ hiện đại)"
+      ]
+    },
+    "mg_motion_presets": {
+      "name": "15 Phong cách Motion Graphics Code-driven",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "spring": { "damping": 14, "stiffness": 120, "mass": 0.8 },
+      "presets": [
+        "Popwise Bounce", "Quest Card Flip", "Neon Drive 80s", "Bauhaus Slide",
+        "Pixel Step", "Glass Orbit", "Torn Scrapbook", "Split Checklist",
+        "Kinetic Subtitle", "Stamp Slam", "Liquid Splash", "3D Cube Rotate",
+        "Card Carousel", "Grid Reveal", "Zoom Morph"
+      ]
+    },
+    "dashi_voiceover_mapper": {
+      "name": "Lồng tiếng khẩu bá -> Trực quan hóa 7 phong cách",
+      "supported_styles": [
+        "Lập thể hoạt hình (3D Cartoon)",
+        "Công nghệ đen (Dark Tech HUD)",
+        "Sticker thực tế (Realistic Sticker)",
+        "Giấy cổ điển (Vintage Paper)",
+        "Báo chí phục cổ (Old Gazette)",
+        "Bảng phẳng trực quan (Flat Diagram)",
+        "Sổ tay ghi chú (Sketch Notepad)"
+      ]
+    },
+    "huashu_art_timeline": {
+      "name": "35 Thời kỳ Mỹ thuật & Giọng kể Vox",
+      "eras": [
+        { "period": "40000 BC", "style": "Tranh hang động (Cave Art)" },
+        { "period": "1350 BC", "style": "Bích họa Ai Cập (Egyptian Fresco)" },
+        { "period": "1899 AD", "style": "Trường phái Ấn tượng (Impressionism)" },
+        { "period": "1985 AD", "style": "Kỷ nguyên Pixel 8-bit" },
+        { "period": "1993 AD", "style": "3D Đa giác sơ khai (Early CGI)" },
+        { "period": "2026 AD", "style": "Đồ họa phẳng bán trong suốt (Modern Glass/Flat)" }
+      ]
+    },
+    "shotcraft_3d_camera": {
+      "name": "124 Góc máy Camera 2.5D/3D cho Landing Page / Website",
+      "camera_rigs": [
+        { "id": "orbit_yaw_30", "motion": "Xoay quanh thẻ bài góc 30 độ kèm DOF" },
+        { "id": "glide_depth_zoom", "motion": "Lướt camera xuyên qua các lớp giao diện" },
+        { "id": "perspective_tilt_up", "motion": "Nghiêng góc nhìn từ dưới lên tạo cảm giác hoành tráng" },
+        { "id": "smooth_scroll_3d", "motion": "Cuộn trang web giả lập không gian 3 chiều" }
+      ]
+    },
+    "archival_curator": {
+      "name": "Kho lưu trữ Tư liệu Lịch sử Phim Tài liệu",
+      "verified_sources": [
+        "NASA Media Library (Public Domain / Giấy phép tự do)",
+        "Wikimedia Commons (CC-BY-SA / Public Domain)",
+        "Internet Archive - archive.org (Tư liệu mở)",
+        "US Library of Congress"
+      ]
+    }
+  }
+}

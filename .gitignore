@@ -29,3 +29,9 @@ dist/
 !.env.example
 test-results/
 playwright-report/
+
+graphify-out/
+
+
+gems/
+
